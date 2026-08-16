@@ -1,0 +1,174 @@
+{% extends 'parent.html' %} {% load static %} {% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-section text-center">
+  <img
+    src="{% static 'Images/Outlet.jpg' %}"
+    class="hero-img"
+    alt="Outlet Store"
+  />
+
+  <div class="hero-content">
+    <h1>Welcome to our outlet</h1>
+    <p>Discover trending styles for Mens, Womens & Kids</p>
+    <a href="{% url 'kids_pg' %}" class="btn btn-warning btn-lg">Shop Now</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="py-5 text-center">
+  <div class="container">
+    <h2 class="fw-bold"><i class="fa fa-info-circle"></i> About Us</h2>
+    <p>
+      We bring you the latest fashion trends with premium quality and affordable
+      prices.
+    </p>
+  </div>
+</section>
+
+<!-- FEATURED COLLECTION -->
+<section class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="fw-bold">Featured Collection</h2>
+    <div class="row mt-4">
+      <div class="col-md-4">
+        <div class="card">
+          <img
+            src="{% static 'images/Mens Collection.jpg' %}"
+            class="card-img-top"
+          />
+          <div class="card-body">
+            <h5><a href="{% url 'mens_pg' %}">Mens Collection</a></h5>
+            <p>Stylish & modern outfits</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <img
+            src="{% static 'images/Womens Collections.jpg' %}"
+            class="card-img-top"
+          />
+          <div class="card-body">
+            <h5><a href="{% url 'womens_pg' %}">Womens Collection</a></h5>
+            <p>Elegant & trendy fashion</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <img
+            src="{% static 'images/Kids Collection 1.webp' %}"
+            class="card-img-top"
+          />
+          <div class="card-body">
+            <h5><a href="{% url 'kids_pg' %}">Kids Collection</a></h5>
+            <p>Comfortable & cute styles</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORE FEATURES -->
+<section class="py-5 text-center">
+  <div class="container">
+    <h2 class="fw-bold">Why Choose Us</h2>
+    <div class="row mt-4">
+      <div class="col-md-3">
+        <i class="fa fa-truck fa-2x"></i>
+        <h5>Fast Delivery</h5>
+      </div>
+
+      <div class="col-md-3">
+        <i class="fa fa-sync fa-2x"></i>
+        <h5>Easy Returns</h5>
+      </div>
+
+      <div class="col-md-3">
+        <i class="fa fa-lock fa-2x"></i>
+        <h5>Secure Payment</h5>
+      </div>
+
+      <div class="col-md-3">
+        <i class="fa fa-tags fa-2x"></i>
+        <h5>Best Prices</h5>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRENDING PRODUCTS -->
+<section class="py-5 text-center">
+  <div class="container">
+    <h2 class="fw-bold">Trending Products</h2>
+    <div class="row mt-4">
+      <div class="col-md-4">
+        <div class="card">
+          <img src="{% static 'images/Shirt.jpg' %}" class="card-img-top" />
+          <div class="card-body">
+            <h5>Mens Wear</h5>
+            <p>Rs.2500</p>
+            <button class="btn btn-primary">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <img
+            src="{% static 'images/Womens Collection 1.jpg' %}"
+            class="card-img-top"
+          />
+          <div class="card-body">
+            <h5>Women Dress</h5>
+            <p>Rs.4000</p>
+            <button class="btn btn-primary">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <img
+            src="{% static 'images/Casual Dress.jpg' %}"
+            class="card-img-top"
+          />
+          <div class="card-body">
+            <h5>Kids Wear</h5>
+            <p>Rs.1800</p>
+            <button class="btn btn-primary">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="py-5 bg-light text-center">
+  <div class="container">
+    <h2 class="fw-bold">Shop by Category</h2>
+    <div class="row mt-4">
+      <div class="col-md-4">
+        <h5>👕 Mens</h5>
+        <p>Shirts, Jeans, Jackets</p>
+      </div>
+
+      <div class="col-md-4">
+        <h5>👗 Women</h5>
+        <p>Dresses, Tops, Handbags</p>
+      </div>
+
+      <div class="col-md-4">
+        <h5>🧸 Kids</h5>
+        <p>Casual & Party Wear</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock content %}

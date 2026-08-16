@@ -1,0 +1,80 @@
+{% extends 'parent.html' %}
+
+{% block content %}
+
+<div class="container d-flex align-items-center justify-content-center" style="min-height: 85vh;">
+
+  <div class="col-md-4 col-sm-10">
+
+    <div class="card shadow-lg border-0 p-4 rounded-4">
+
+      <!-- HEADER -->
+      <div class="text-center mb-3">
+        <i class="fa fa-user-circle fa-3x text-dark"></i>
+        <h3 class="fw-bold mt-2">Welcome Back</h3>
+        <p class="text-muted">Login to continue shopping</p>
+      </div>
+
+      <!-- MESSAGES -->
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-danger py-2">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+
+      <!-- FORM -->
+      <form method="POST" action="{% url 'user_app:login_pg' %}">
+        {% csrf_token %}
+
+        <!-- EMAIL -->
+        <div class="mb-3">
+          <input 
+            type="email" 
+            name="email" 
+            class="form-control form-control-lg"
+            placeholder="Enter Email"
+            required>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="mb-3">
+          <input 
+            type="password" 
+            name="password" 
+            class="form-control form-control-lg"
+            placeholder="Enter Password"
+            required>
+        </div>
+
+        <!-- BUTTON -->
+        <button type="submit" class="btn btn-dark w-100 py-2">
+          <i class="fa fa-sign-in-alt"></i> Login
+        </button>
+
+      </form>
+
+      <!-- LINKS -->
+      <div class="text-center mt-3">
+
+        <small>
+          Don't have an account?
+          <a href="{% url 'user_app:signup_pg' %}" class="text-decoration-none fw-bold">
+            Sign Up
+          </a>
+        </small>
+
+        <hr>
+
+        <a href="{% url 'user_app:forgot_pg' %}" class="text-decoration-none text-muted">
+          Forgot Password?
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock content %}

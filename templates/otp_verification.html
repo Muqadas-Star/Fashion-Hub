@@ -1,0 +1,67 @@
+{% extends 'parent.html' %}
+
+{% block title %}OTP Verification{% endblock %}
+
+{% block content %}
+
+<div class="container d-flex align-items-center justify-content-center" style="min-height: 85vh;">
+
+  <div class="col-md-5 col-sm-10">
+
+    <div class="card shadow-lg border-0 p-4 rounded-4">
+
+      <!-- HEADER -->
+      <div class="text-center mb-3">
+        <i class="fa-solid fa-shield-halved fa-3x text-dark"></i>
+        <h3 class="fw-bold mt-2">OTP Verification</h3>
+        <p class="text-muted">Enter the 6-digit code sent to your email</p>
+      </div>
+
+      <!-- MESSAGES -->
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} py-2">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <!-- FORM -->
+      <form method="POST" action="{% url 'user_app:verify_pg' %}">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label class="form-label">OTP Code</label>
+
+          <input type="text"
+                 name="otp"
+                 maxlength="6"
+                 class="form-control form-control-lg text-center fw-bold"
+                 placeholder="Enter 6-digit OTP"
+                 required
+                 autofocus>
+        </div>
+
+        <button type="submit" class="btn btn-dark w-100 py-2">
+          Verify OTP
+        </button>
+
+      </form>
+
+      <!-- RESEND -->
+      <div class="text-center mt-3">
+        <small class="text-muted">
+          Didn’t receive OTP?
+          <a href="{% url 'user_app:forgot_pg' %}" class="text-decoration-none fw-bold">
+            Resend OTP
+          </a>
+        </small>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock content %}

@@ -1,0 +1,83 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO -->
+    <title>Outlet Store | Fashion for Everyone</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+
+    <!-- Extra UI Styling -->
+    <style>
+        body {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ========================= HEADER ========================= -->
+{% include 'header.html' %}
+
+
+<!-- ========================= MAIN CONTENT ========================= -->
+{% block content %}{% endblock content %}
+
+
+<!-- ========================= FOOTER ========================= -->
+{% include 'footer.html' %}
+
+
+<!-- ========================= WHATSAPP FLOAT BUTTON ========================= -->
+<a href="https://wa.me/923001234567"
+   class="btn btn-success position-fixed"
+   style="bottom:20px; right:20px; border-radius:50%; width:60px; height:60px; display:flex; align-items:center; justify-content:center; z-index:999;"
+   target="_blank">
+   <i class="fab fa-whatsapp fa-lg"></i>
+</a>
+
+
+<!-- ========================= SCRIPTS ========================= -->
+
+<!-- Bootstrap JS (IMPORTANT for navbar toggle) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Search Script (Safe Version) -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById('productSearch');
+    const products = document.querySelectorAll('.product-item');
+
+    if (searchInput) {
+        searchInput.addEventListener('keyup', () => {
+            const query = searchInput.value.toLowerCase();
+
+            products.forEach(item => {
+                const name = item.getAttribute('data-name') || "";
+                const category = item.getAttribute('data-category') || "";
+
+                if (name.toLowerCase().includes(query) || category.toLowerCase().includes(query)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    }
+});
+</script>
+
+</body>
+</html>

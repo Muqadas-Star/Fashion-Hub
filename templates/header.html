@@ -1,0 +1,125 @@
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+  <div class="container">
+    <!-- LOGO -->
+    <a class="navbar-brand fw-bold" href="{% url 'index_pg' %}"> 👗 Outlet </a>
+
+    <!-- MOBILE TOGGLER -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <!-- LEFT / MAIN MENU -->
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <!-- HOME -->
+        <li class="nav-item">
+          <a
+            class="nav-link {% if request.path == '/' %}active{% endif %}"
+            href="{% url 'index_pg' %}"
+          >
+            Home
+          </a>
+        </li>
+
+        <!-- MEN -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'mens_pg' %}"> Men </a>
+        </li>
+
+        <!-- WOMEN -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'womens_pg' %}"> Women </a>
+        </li>
+
+        <!-- KIDS -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'kids_pg' %}"> Kids </a>
+        </li>
+
+        <!-- ================= SEARCH ================= -->
+        <li class="nav-item ms-lg-3">
+          <form method="GET" action="{% url 'search' %}" class="d-flex">
+            <input
+              type="search"
+              name="q"
+              class="form-control form-control-sm"
+              placeholder="Search products..."
+              value="{{ request.GET.q|default:'' }}"
+              aria-label="Search products"
+            />
+
+            <button type="submit" class="btn btn-warning btn-sm ms-1">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </form>
+        </li>
+
+        <!-- ================= USER ================= -->
+
+        {% if request.user.is_authenticated %}
+
+        <!-- USER EMAIL -->
+        <li class="nav-item ms-lg-3">
+          <span class="nav-link">
+            <i class="fa-solid fa-user"></i>
+            {{ request.user.email }}
+          </span>
+        </li>
+
+        <!-- DASHBOARD -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'user_app:dash_pg' %}">
+            <i class="fa-solid fa-user-circle"></i>
+            Profile
+          </a>
+        </li>
+
+        <!-- LOGOUT -->
+        <li class="nav-item">
+          <a class="nav-link text-danger" href="{% url 'user_app:logout_pg' %}">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+          </a>
+        </li>
+
+        {% else %}
+
+        <!-- LOGIN -->
+        <li class="nav-item ms-lg-3">
+          <a class="nav-link" href="{% url 'user_app:login_pg' %}">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            Login
+          </a>
+        </li>
+
+        <!-- SIGNUP -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'user_app:signup_pg' %}">
+            <i class="fa-solid fa-user-plus"></i>
+            Signup
+          </a>
+        </li>
+
+        {% endif %}
+
+        <!-- ================= CART ================= -->
+        <li class="nav-item ms-lg-2">
+          <a class="nav-link" href="{% url 'cart_pg' %}">
+            🛒 Cart
+
+            <span class="badge bg-danger"> {{ cart_count|default:0 }} </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

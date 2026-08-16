@@ -1,0 +1,79 @@
+{% extends 'parent.html' %}
+
+{% block content %}
+
+<div class="container d-flex align-items-center justify-content-center" style="min-height: 90vh;">
+
+  <div class="col-md-6 col-sm-10">
+
+    <div class="card shadow-lg border-0 p-4 rounded-4">
+
+      <!-- HEADER -->
+      <div class="text-center mb-3">
+        <i class="fa fa-user-plus fa-3x text-dark"></i>
+        <h3 class="fw-bold mt-2">Create Account</h3>
+        <p class="text-muted">Join us and start shopping</p>
+      </div>
+
+      <!-- MESSAGES -->
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-info py-2">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+
+      <!-- FORM -->
+      <form method="POST" action="{% url 'user_app:signup_pg' %}">
+        {% csrf_token %}
+
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+            <input type="email" name="email" class="form-control form-control-lg" placeholder="Email" required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <input type="text" name="cnic" class="form-control form-control-lg" placeholder="CNIC" required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <input type="text" name="phone" class="form-control form-control-lg" placeholder="Phone" required>
+          </div>
+
+        </div>
+
+        <div class="mb-3">
+          <textarea name="address" class="form-control form-control-lg" placeholder="Address" rows="2" required></textarea>
+        </div>
+
+        <div class="mb-3">
+          <input type="password" name="password" class="form-control form-control-lg" placeholder="Password" required>
+        </div>
+
+        <div class="mb-3">
+          <input type="password" name="confirm_password" class="form-control form-control-lg" placeholder="Confirm Password" required>
+        </div>
+
+        <button type="submit" class="btn btn-warning w-100 py-2 fw-bold">
+          Create Account
+        </button>
+
+      </form>
+
+      <!-- LINK -->
+      <div class="text-center mt-3">
+        <small>
+          Already have an account?
+          <a href="{% url 'user_app:login_pg' %}" class="text-decoration-none fw-bold">
+            Sign In
+          </a>
+        </small>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock content %}

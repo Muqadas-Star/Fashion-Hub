@@ -1,0 +1,518 @@
+/* ================= GLOBAL ================= */
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.nav-link:hover {
+  color: #ffc107 !important;
+}
+
+.nav-link.active {
+  color: #ffc107 !important;
+  font-weight: bold;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background: #292521;
+  color: white;
+  padding-top: 40px;
+}
+
+footer a {
+  color: white;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #ffc107 !important;
+}
+
+/* ================= BUTTON GLOBAL ================= */
+.btn {
+  border-radius: 10px;
+}
+
+/* ================= HERO ================= */
+.hero-section {
+  position: relative;
+}
+
+.hero-img {
+  height: 500px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+}
+
+/* ================= FEATURE CARDS ================= */
+.card {
+  border: none;
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.men-page .product-card {
+  border-top: 3px solid #007bff;
+}
+
+.product-card {
+  border-radius: 15px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.product-card img {
+  height: 250px;
+  object-fit: cover;
+}
+
+.women-page .product-card {
+  border-top: 3px solid #e83e8c;
+}
+
+.product-card {
+  border-radius: 15px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.product-card img {
+  height: 250px;
+  object-fit: cover;
+}
+
+.kids-page .product-card {
+  border-top: 3px solid #28a745;
+}
+
+.product-card {
+  border-radius: 15px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.product-card img {
+  height: 240px;
+  object-fit: cover;
+}
+
+/* ================= CART PAGE ================= */
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* ================= TITLE ================= */
+h2 {
+  font-weight: 700;
+  color: #222;
+}
+
+/* ================= TABLE ================= */
+table {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: none;
+}
+
+.table thead {
+  font-size: 14px;
+}
+
+.table tbody tr {
+  transition: 0.2s;
+}
+
+.table tbody tr:hover {
+  background: #f1f1f1;
+}
+
+/* ================= PRODUCT NAME ================= */
+td.fw-semibold {
+  font-size: 15px;
+}
+
+/* ================= PRICE ================= */
+td {
+  font-size: 14px;
+}
+
+/* subtotal highlight */
+.text-success {
+  font-weight: bold;
+}
+
+/* ================= QUANTITY BUTTONS ================= */
+.btn-outline-danger,
+.btn-outline-success {
+  border-radius: 8px;
+  padding: 2px 10px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-outline-danger:hover {
+  background: #dc3545;
+  color: white;
+}
+
+.btn-outline-success:hover {
+  background: #198754;
+  color: white;
+}
+
+/* quantity text */
+span.fw-bold {
+  font-size: 15px;
+}
+
+/* ================= REMOVE BUTTON ================= */
+.btn-dark {
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.btn-dark:hover {
+  background: #000;
+  transform: scale(1.05);
+}
+
+/* ================= TOTAL BOX ================= */
+.bg-light {
+  border-radius: 12px;
+  border: 1px solid #ddd;
+}
+
+.text-success {
+  font-size: 20px;
+}
+
+/* ================= WHATSAPP BUTTON ================= */
+.btn-success {
+  border-radius: 10px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-success:hover {
+  transform: scale(1.05);
+}
+
+/* ================= EMPTY CART ================= */
+.text-center h4 {
+  font-weight: 600;
+  color: #444;
+}
+
+.text-muted {
+  font-size: 14px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  table {
+    font-size: 12px;
+  }
+
+  .btn {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+
+  .text-end {
+    text-align: center !important;
+  }
+}
+
+/* ================= DASHBOARD ================= */
+
+.card {
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* profile icon */
+.fa-user-circle {
+  color: #343a40;
+}
+
+/* text styling */
+p {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+/* labels */
+strong {
+  color: #222;
+}
+
+/* logout button */
+.btn-danger {
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.btn-danger:hover {
+  transform: scale(1.05);
+}
+
+/* ================= LOGIN PAGE ================= */
+
+.card {
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* inputs */
+.form-control {
+  border-radius: 10px;
+  padding: 12px;
+  transition: 0.3s;
+}
+
+.form-control:focus {
+  border-color: #333;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+/* button */
+.btn-dark {
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.btn-dark:hover {
+  transform: scale(1.03);
+  background-color: #000;
+}
+
+/* icon */
+.fa-user-circle {
+  color: #343a40;
+}
+
+/* ================= SIGNUP PAGE ================= */
+
+.card {
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* inputs */
+.form-control {
+  border-radius: 10px;
+  padding: 12px;
+  transition: 0.3s;
+}
+
+.form-control:focus {
+  border-color: #333;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+/* button */
+.btn-warning {
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.btn-warning:hover {
+  transform: scale(1.03);
+  background-color: #e0a800;
+}
+
+/* icon */
+.fa-user-plus {
+  color: #343a40;
+}
+
+/* ================= FORGOT PASSWORD ================= */
+
+.card {
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* icon */
+.fa-key {
+  color: #343a40;
+}
+
+/* input */
+.form-control {
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.form-control:focus {
+  border-color: #333;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+/* button */
+.btn-dark {
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.btn-dark:hover {
+  transform: scale(1.03);
+}
+
+/* ================= RESET PASSWORD ================= */
+
+.card {
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* inputs */
+.form-control {
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.form-control:focus {
+  border-color: #333;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+/* icon */
+.fa-lock {
+  color: #343a40;
+}
+
+/* eye icon */
+.toggle-password {
+  color: #666;
+  transition: 0.3s;
+}
+
+.toggle-password:hover {
+  color: #000;
+}
+
+/* button */
+.btn-dark {
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.btn-dark:hover {
+  transform: scale(1.03);
+}
+
+/* ================= OTP PAGE ================= */
+
+.card {
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* OTP input */
+.form-control {
+  border-radius: 10px;
+  padding: 12px;
+  letter-spacing: 5px;
+  font-size: 18px;
+}
+
+.form-control:focus {
+  border-color: #333;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+/* icon */
+.fa-shield-halved {
+  color: #343a40;
+}
+
+/* button */
+.btn-dark {
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.btn-dark:hover {
+  transform: scale(1.03);
+}
+
+/* resend link */
+a {
+  color: #000;
+}
+
+a:hover {
+  color: #555;
+}
