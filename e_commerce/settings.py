@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -159,18 +160,18 @@ EMAIL_USE_TLS = True
 
 
 # Your Gmail address used to send emails from Django.
-EMAIL_HOST_USER = 'mirhachudhary22@gmail.com'
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER')
 
 
 # Gmail App Password (NOT your normal Gmail password).
 # You must generate this from Google Account → Security → App Passwords.
-EMAIL_HOST_PASSWORD = 'pfiq nhxm tvgn exwp'
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD')
 
 
 # Default sender email address.
 # If you send an email without specifying "from email",
 # Django will automatically use this address.
-DEFAULT_FROM_EMAIL = 'mirhachudhary22@gmail.com'
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL')
 
 
 # for cache
